@@ -15,6 +15,14 @@ load_dotenv(ROOT / '.env')
 DATA = ROOT / 'data'
 IMAGES = DATA / 'images'
 DB = DATA / 'callback.sqlite3'
+
+DATA.mkdir(parents=True, exist_ok=True)
+IMAGES.mkdir(parents=True, exist_ok=True)
+
+manifest = DATA / 'manifest.json'
+
+if not manifest.exists():
+    manifest.write_text('[]', encoding='utf-8')
 app = FastAPI(title='Callback • МГТС', version='1.0')
 app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
 app.mount('/images', StaticFiles(directory=IMAGES), name='images')
